@@ -33,6 +33,21 @@ void ASMagicProjectile::BeginPlay()
 	
 }
 
+void ASMagicProjectile::PostInitializeComponents()
+{
+	Super::PostInitializeComponents();
+	
+	if(APawn* MyInstigator = GetInstigator())
+	{
+		SphereComp->IgnoreActorWhenMoving(MyInstigator, true);
+		MyInstigator->MoveIgnoreActorAdd(this);
+	}
+	else
+	{
+		UE_LOG(LogTemp, Warning, TEXT("No Instigator set on projectile %s"), *GetName());
+	}
+}
+
 // Called every frame
 void ASMagicProjectile::Tick(float DeltaTime)
 {

@@ -28,6 +28,9 @@ protected:
 	UPROPERTY(EditAnywhere, Category = "Attack")
 	FTimerHandle TimerHandle_PrimaryAttack;
 
+	UPROPERTY(EditAnywhere, Category = "Attack")
+	float Attack_Delay;
+
 public:
 	// Sets default values for this character's properties
 	ASCharacter();
